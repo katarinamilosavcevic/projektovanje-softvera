@@ -1,0 +1,156 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package domen;
+
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ *
+ * @author LC230822
+ */
+public class Stomatolog implements ApstraktniDomenskiObjekat{
+    private int idStomatolog;
+    private String ime;
+    private String prezime;
+    private String korisnickoIme;
+    private String sifra;
+
+    public Stomatolog() {
+    }
+
+    public Stomatolog(int idStomatolog, String ime, String prezime, String korisnickoIme, String sifra) {
+        this.idStomatolog = idStomatolog;
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.sifra = sifra;
+    }
+
+    public int getIdStomatolog() {
+        return idStomatolog;
+    }
+
+    public void setIdStomatolog(int idStomatolog) {
+        this.idStomatolog = idStomatolog;
+    }
+
+    public String getIme() {
+        return ime;
+    }
+
+    public void setIme(String ime) {
+        this.ime = ime;
+    }
+
+    public String getPrezime() {
+        return prezime;
+    }
+
+    public void setPrezime(String prezime) {
+        this.prezime = prezime;
+    }
+
+    public String getKorisnickoIme() {
+        return korisnickoIme;
+    }
+
+    public void setKorisnickoIme(String korisnickoIme) {
+        this.korisnickoIme = korisnickoIme;
+    }
+
+    public String getSifra() {
+        return sifra;
+    }
+
+    public void setSifra(String sifra) {
+        this.sifra = sifra;
+    }
+
+    @Override
+    public String toString() {
+        return  ime + " " + prezime ;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Stomatolog other = (Stomatolog) obj;
+        if (!Objects.equals(this.korisnickoIme, other.korisnickoIme)) {
+            return false;
+        }
+        return Objects.equals(this.sifra, other.sifra);
+    }
+
+    
+
+    @Override
+    public String vratiNazivTabele() {
+        return "stomatolog";
+    }
+
+    @Override
+    public List<ApstraktniDomenskiObjekat> vratiListu(ResultSet rs) throws Exception {
+        List<ApstraktniDomenskiObjekat> lista = new ArrayList<>();
+        
+        while(rs.next()){
+            int idStomatolog = rs.getInt("stomatolog.idStomatolog");
+            String ime = rs.getString("stomatolog.ime");
+            String prezime = rs.getString("stomatolog.prezime");
+            String korisnickoIme = rs.getString("stomatolog.korisnickoIme");
+            String sifra = rs.getString("stomatolog.sifra");
+            
+            Stomatolog s = new Stomatolog(idStomatolog, ime, prezime, korisnickoIme, sifra);
+            lista.add(s);
+        }
+        
+        return lista;
+    }
+
+    @Override
+    public String vratiKoloneZaUbacivanje() {
+        return "ime,prezime,korisnickoIme,sifra";
+    }
+
+    @Override
+    public String vratiVrednostiZaUbacivanje() {
+        //      '  Marko ',' Markovic ','     marko       ','   marko '
+        return "'"+ime+"','"+prezime+"','"+korisnickoIme+"','"+sifra+"'";
+    }
+
+    @Override
+    public String vratiPrimarniKljuc() {
+        return "idStomatolog="+idStomatolog;
+    }
+
+    @Override
+    public ApstraktniDomenskiObjekat vratiObjekatIzRS(ResultSet rs) throws Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public String vratiVrednostiZaIzmenu() {
+        return "ime='"+ime+"', prezime='"+prezime+"', korisnickoIme='"+korisnickoIme+"', sifra='"+sifra+ "' WHERE idStomatolog="+idStomatolog;
+    }
+    
+    
+        
+}
